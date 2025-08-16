@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance - Apartment Management Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <div class="logo-text">Apartment Manager</div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Main Dashboard</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <div class="nav-icon">🏠</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Overview</span>
+                                    <span class="nav-desc">Property dashboard and key metrics</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="rooms.html" class="nav-link">
+                                <div class="nav-icon">🏢</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Rooms</span>
+                                    <span class="nav-desc">Manage all rooms and categories</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="occupancy.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Occupancy</span>
+                                    <span class="nav-desc">Track room availability and status</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Room Operations</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="check-in.html" class="nav-link">
+                                <div class="nav-icon">📈</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check In</span>
+                                    <span class="nav-desc">Process guest check-ins and arrivals</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="check-out.html" class="nav-link">
+                                <div class="nav-icon">📉</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check Out</span>
+                                    <span class="nav-desc">Process guest check-outs and departures</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="room-changes.html" class="nav-link">
+                                <div class="nav-icon">🔄</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Room Changes</span>
+                                    <span class="nav-desc">Handle room transfers and changes</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="maintenance.html" class="nav-link">
+                                <div class="nav-icon">⚠️</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Maintenance</span>
+                                    <span class="nav-desc">Schedule and track room maintenance</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Analytics & Control</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Reports</span>
+                                    <span class="nav-desc">Generate and view reports</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="header-content">
+                    <h1>Maintenance</h1>
+                    <p>Schedule, track, and manage property maintenance tasks</p>
+                </div>
+                <div class="header-indicators">
+                    <div class="indicator">
+                        <span class="indicator-label">System Status:</span>
+                        <span class="indicator-value live">Live</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">Current Date:</span>
+                        <span class="indicator-value" id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="statistics">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔧</div>
+                        <div class="stat-content">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Active Requests</div>
+                            <div class="stat-trend negative">+2 from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value">15</div>
+                            <div class="stat-label">Completed Today</div>
+                            <div class="stat-trend positive">+3 from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value">4.2h</div>
+                            <div class="stat-label">Avg. Response Time</div>
+                            <div class="stat-trend positive">-0.5h from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <div class="stat-value">4.6</div>
+                            <div class="stat-label">Service Rating</div>
+                            <div class="stat-trend positive">+0.2 from yesterday</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sections -->
+            <div class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📝</div>
+                            <div class="section-title">New Maintenance Request</div>
+                        </div>
+                        <div class="section-content">
+                            <form class="form-container">
+                                <div class="form-group">
+                                    <label for="roomNumber">Room Number</label>
+                                    <select id="roomNumber">
+                                        <option value="">Select room</option>
+                                        <option value="101">101 - Standard</option>
+                                        <option value="102">102 - Standard</option>
+                                        <option value="201">201 - Deluxe</option>
+                                        <option value="202">202 - Deluxe</option>
+                                        <option value="301">301 - Premium</option>
+                                        <option value="302">302 - Premium</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="issueType">Issue Type</label>
+                                    <select id="issueType">
+                                        <option value="">Select issue type</option>
+                                        <option value="plumbing">Plumbing</option>
+                                        <option value="electrical">Electrical</option>
+                                        <option value="hvac">HVAC</option>
+                                        <option value="appliance">Appliance</option>
+                                        <option value="structural">Structural</option>
+                                        <option value="cleaning">Cleaning</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="priority">Priority Level</label>
+                                    <select id="priority">
+                                        <option value="low">Low - Non-urgent</option>
+                                        <option value="medium" selected>Medium - Standard</option>
+                                        <option value="high">High - Urgent</option>
+                                        <option value="emergency">Emergency - Critical</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="description">Issue Description</label>
+                                    <textarea id="description" rows="3" placeholder="Describe the maintenance issue in detail"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="scheduledDate">Preferred Date</label>
+                                    <input type="date" id="scheduledDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactInfo">Contact Information</label>
+                                    <input type="text" id="contactInfo" placeholder="Phone or email for updates">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Request</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">⚡</div>
+                            <div class="section-title">Quick Actions</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="quick-actions">
+                                <button class="btn btn-secondary">Schedule Inspection</button>
+                                <button class="btn btn-secondary">Emergency Call</button>
+                                <button class="btn btn-secondary">Preventive Maintenance</button>
+                                <button class="btn btn-secondary">Vendor Contact</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">⏳</div>
+                            <div class="section-title">Active Maintenance Requests</div>
+                        </div>
+                        <div class="section-content">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Room</th>
+                                        <th>Issue</th>
+                                        <th>Priority</th>
+                                        <th>Reported</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Room 101</td>
+                                        <td>Leaky faucet</td>
+                                        <td><span class="status medium">Medium</span></td>
+                                        <td>2 hours ago</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Assign</button>
+                                            <button class="btn btn-sm btn-secondary">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Room 203</td>
+                                        <td>AC not working</td>
+                                        <td><span class="status high">High</span></td>
+                                        <td>1 hour ago</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Assign</button>
+                                            <button class="btn btn-sm btn-secondary">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Room 301</td>
+                                        <td>Broken lock</td>
+                                        <td><span class="status emergency">Emergency</span></td>
+                                        <td>30 min ago</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Assign</button>
+                                            <button class="btn btn-sm btn-secondary">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Room 102</td>
+                                        <td>Light bulb replacement</td>
+                                        <td><span class="status low">Low</span></td>
+                                        <td>4 hours ago</td>
+                                        <td><span class="status in-progress">In Progress</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-success">Complete</button>
+                                            <button class="btn btn-sm btn-secondary">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📊</div>
+                            <div class="section-title">Maintenance Schedule</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="schedule-list">
+                                <div class="schedule-item">
+                                    <div class="schedule-date">Today</div>
+                                    <div class="schedule-content">
+                                        <div class="schedule-title">Preventive Maintenance - Floor 1</div>
+                                        <div class="schedule-desc">Monthly inspection of plumbing and electrical systems</div>
+                                        <div class="schedule-time">9:00 AM - 12:00 PM</div>
+                                    </div>
+                                    <div class="schedule-status">
+                                        <span class="status in-progress">In Progress</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-date">Tomorrow</div>
+                                    <div class="schedule-content">
+                                        <div class="schedule-title">HVAC Filter Replacement</div>
+                                        <div class="schedule-desc">Quarterly filter replacement for all units</div>
+                                        <div class="schedule-time">10:00 AM - 2:00 PM</div>
+                                    </div>
+                                    <div class="schedule-status">
+                                        <span class="status scheduled">Scheduled</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-item">
+                                    <div class="schedule-date">Jan 20</div>
+                                    <div class="schedule-content">
+                                        <div class="schedule-title">Fire Safety Inspection</div>
+                                        <div class="schedule-desc">Annual fire safety system inspection</div>
+                                        <div class="schedule-time">8:00 AM - 5:00 PM</div>
+                                    </div>
+                                    <div class="schedule-status">
+                                        <span class="status scheduled">Scheduled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📈</div>
+                            <div class="section-title">Maintenance Analytics</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="chart-placeholder">
+                                <div class="chart-icon">📊</div>
+                                <div class="chart-text">Maintenance Request Trends</div>
+                                <div class="chart-desc">Visual representation of maintenance requests over time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Set default date for maintenance request
+        document.getElementById('scheduledDate').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

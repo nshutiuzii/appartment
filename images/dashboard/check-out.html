@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Out - Apartment Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <div class="logo-text">
+                        <h3>Apartment Manager</h3>
+                        <span class="logo-subtitle">Property Management System</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Property Management</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <div class="nav-icon">🏠</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Overview</span>
+                                    <span class="nav-desc">Property dashboard and key metrics</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="rooms.html" class="nav-link">
+                                <div class="nav-icon">🏢</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Rooms</span>
+                                    <span class="nav-desc">Manage all rooms and categories</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="occupancy.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Occupancy</span>
+                                    <span class="nav-desc">Track room availability and status</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Room Operations</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="check-in.html" class="nav-link">
+                                <div class="nav-icon">📈</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check In</span>
+                                    <span class="nav-desc">Process guest check-ins and arrivals</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="check-out.html" class="nav-link">
+                                <div class="nav-icon">📉</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check Out</span>
+                                    <span class="nav-desc">Process guest check-outs and departures</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="room-changes.html" class="nav-link">
+                                <div class="nav-icon">🔄</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Room Changes</span>
+                                    <span class="nav-desc">Handle room transfers and changes</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <div class="nav-icon">⚠️</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Maintenance</span>
+                                    <span class="nav-desc">Schedule and track room maintenance</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Analytics & Control</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Reports</span>
+                                    <span class="nav-desc">Generate and view reports</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Guest Check Out</h1>
+                        <p>Process guest departures and room preparation</p>
+                    </div>
+                    <div class="header-indicators">
+                        <div class="indicator">
+                            <div class="indicator-dot live"></div>
+                            <span>System Live</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-icon">📅</div>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Check-out Statistics -->
+            <section class="statistics">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Today's Check-outs</h3>
+                            <div class="stat-icon">📉</div>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-trend">-1 from yesterday</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Pending Check-outs</h3>
+                            <div class="stat-icon">⏳</div>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-trend">Scheduled departures</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Rooms to Clean</h3>
+                            <div class="stat-icon">🧹</div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-trend">After check-outs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Average Check-out Time</h3>
+                            <div class="stat-icon">⏱️</div>
+                        </div>
+                        <div class="stat-value">6 min</div>
+                        <div class="stat-trend positive">-1 min from last week</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Check-out Form -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📝</div>
+                            <h3>Guest Check-out</h3>
+                        </div>
+                        <div class="section-content">
+                            <form class="checkout-form">
+                                <div class="form-group">
+                                    <label for="guestSearch">Search Guest</label>
+                                    <input type="text" id="guestSearch" placeholder="Enter guest name or room number" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkOutDate">Check-out Date</label>
+                                    <input type="date" id="checkOutDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkOutTime">Check-out Time</label>
+                                    <input type="time" id="checkOutTime" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="paymentStatus">Payment Status</label>
+                                    <select id="paymentStatus" required>
+                                        <option value="">Select payment status</option>
+                                        <option value="paid">Paid in Full</option>
+                                        <option value="pending">Payment Pending</option>
+                                        <option value="partial">Partial Payment</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="roomCondition">Room Condition</label>
+                                    <select id="roomCondition" required>
+                                        <option value="">Select room condition</option>
+                                        <option value="excellent">Excellent</option>
+                                        <option value="good">Good</option>
+                                        <option value="fair">Fair</option>
+                                        <option value="poor">Poor</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="checkoutNotes">Check-out Notes</label>
+                                    <textarea id="checkoutNotes" placeholder="Any special notes or issues"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Process Check-out</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📋</div>
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="quick-actions">
+                                <button class="btn">Early Check-out</button>
+                                <button class="btn">Late Check-out</button>
+                                <button class="btn">Express Check-out</button>
+                                <button class="btn">Room Inspection</button>
+                            </div>
+                            <div class="checkout-tips">
+                                <h4>Check-out Checklist</h4>
+                                <ul class="checklist">
+                                    <li>✓ Verify payment completion</li>
+                                    <li>✓ Inspect room condition</li>
+                                    <li>✓ Collect room keys</li>
+                                    <li>✓ Update room status</li>
+                                    <li>✓ Schedule cleaning</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pending Check-outs -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card full-width">
+                        <div class="section-header">
+                            <div class="section-icon">⏳</div>
+                            <h3>Pending Check-outs</h3>
+                            <div class="section-actions">
+                                <button class="btn">Filter</button>
+                                <button class="btn">Export</button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="pending-list">
+                                <div class="pending-item">
+                                    <div class="guest-info">
+                                        <h4>John Smith</h4>
+                                        <p>Room 201 - Standard Double</p>
+                                        <span class="departure-time">Departing: Today 11:00 AM</span>
+                                    </div>
+                                    <div class="pending-actions">
+                                        <button class="btn btn-primary">Check Out</button>
+                                        <button class="btn">Extend Stay</button>
+                                        <button class="btn">Contact Guest</button>
+                                    </div>
+                                </div>
+                                <div class="pending-item">
+                                    <div class="guest-info">
+                                        <h4>Sarah Johnson</h4>
+                                        <p>Room 105 - Standard Single</p>
+                                        <span class="departure-time">Departing: Today 12:00 PM</span>
+                                    </div>
+                                    <div class="pending-actions">
+                                        <button class="btn btn-primary">Check Out</button>
+                                        <button class="btn">Extend Stay</button>
+                                        <button class="btn">Contact Guest</button>
+                                    </div>
+                                </div>
+                                <div class="pending-item">
+                                    <div class="guest-info">
+                                        <h4>Mike Davis</h4>
+                                        <p>Room 302 - Deluxe Suite</p>
+                                        <span class="departure-time">Departing: Tomorrow 9:00 AM</span>
+                                    </div>
+                                    <div class="pending-actions">
+                                        <button class="btn btn-primary">Check Out</button>
+                                        <button class="btn">Extend Stay</button>
+                                        <button class="btn">Contact Guest</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Check-outs -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card full-width">
+                        <div class="section-header">
+                            <div class="section-icon">✅</div>
+                            <h3>Recent Check-outs</h3>
+                            <div class="section-actions">
+                                <button class="btn">View All</button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="recent-list">
+                                <div class="recent-item">
+                                    <div class="guest-info">
+                                        <h4>Emily Wilson</h4>
+                                        <p>Room 203 - Standard Double</p>
+                                        <span class="checkout-time">Checked out: 10:30 AM</span>
+                                    </div>
+                                    <div class="recent-status">
+                                        <span class="status-badge success">Completed</span>
+                                    </div>
+                                </div>
+                                <div class="recent-item">
+                                    <div class="guest-info">
+                                        <h4>Tom Brown</h4>
+                                        <p>Room 108 - Standard Single</p>
+                                        <span class="checkout-time">Checked out: 9:15 AM</span>
+                                    </div>
+                                    <div class="recent-status">
+                                        <span class="status-badge success">Completed</span>
+                                    </div>
+                                </div>
+                                <div class="recent-item">
+                                    <div class="guest-info">
+                                        <h4>Lisa Anderson</h4>
+                                        <p>Room 401 - Premium Suite</p>
+                                        <span class="checkout-time">Checked out: 8:45 AM</span>
+                                    </div>
+                                    <div class="recent-status">
+                                        <span class="status-badge success">Completed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Status After Check-out -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card full-width">
+                        <div class="section-header">
+                            <div class="section-icon">🏠</div>
+                            <h3>Room Status After Check-out</h3>
+                            <div class="section-actions">
+                                <button class="btn">Update Status</button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="room-status-grid">
+                                <div class="room-status-item cleaning">
+                                    <div class="room-number">Room 203</div>
+                                    <div class="status-info">
+                                        <span class="status-badge cleaning">Cleaning</span>
+                                        <span class="status-time">Started: 10:45 AM</span>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button class="btn btn-small">Mark Clean</button>
+                                        <button class="btn btn-small">Report Issue</button>
+                                    </div>
+                                </div>
+                                <div class="room-status-item cleaning">
+                                    <div class="room-number">Room 108</div>
+                                    <div class="status-info">
+                                        <span class="status-badge cleaning">Cleaning</span>
+                                        <span class="status-time">Started: 9:30 AM</span>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button class="btn btn-small">Mark Clean</button>
+                                        <button class="btn btn-small">Report Issue</button>
+                                    </div>
+                                </div>
+                                <div class="room-status-item maintenance">
+                                    <div class="room-number">Room 401</div>
+                                    <div class="status-info">
+                                        <span class="status-badge maintenance">Maintenance</span>
+                                        <span class="status-time">Issue: Minor repair needed</span>
+                                    </div>
+                                    <div class="status-actions">
+                                        <button class="btn btn-small">Schedule Repair</button>
+                                        <button class="btn btn-small">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Set default check-out date to today
+        document.getElementById('checkOutDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('checkOutTime').value = '11:00';
+    </script>
+</body>
+</html>

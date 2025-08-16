@@ -1,0 +1,69 @@
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="buildingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.7" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background gradient -->
+  <rect width="1200" height="600" fill="url(#heroGradient)"/>
+  
+  <!-- City skyline silhouette -->
+  <rect x="0" y="400" width="1200" height="200" fill="#2d3748"/>
+  
+  <!-- Building 1 -->
+  <rect x="100" y="200" width="80" height="200" fill="url(#buildingGradient)"/>
+  <rect x="120" y="220" width="40" height="20" fill="#4a5568"/>
+  <rect x="120" y="260" width="40" height="20" fill="#4a5568"/>
+  <rect x="120" y="300" width="40" height="20" fill="#4a5568"/>
+  
+  <!-- Building 2 -->
+  <rect x="250" y="150" width="100" height="250" fill="url(#buildingGradient)"/>
+  <rect x="270" y="170" width="60" height="20" fill="#4a5568"/>
+  <rect x="270" y="210" width="60" height="20" fill="#4a5568"/>
+  <rect x="270" y="250" width="60" height="20" fill="#4a5568"/>
+  <rect x="270" y="290" width="60" height="20" fill="#4a5568"/>
+  
+  <!-- Building 3 -->
+  <rect x="400" y="100" width="120" height="300" fill="url(#buildingGradient)"/>
+  <rect x="420" y="120" width="80" height="20" fill="#4a5568"/>
+  <rect x="420" y="160" width="80" height="20" fill="#4a5568"/>
+  <rect x="420" y="200" width="80" height="20" fill="#4a5568"/>
+  <rect x="420" y="240" width="80" height="20" fill="#4a5568"/>
+  <rect x="420" y="280" width="80" height="20" fill="#4a5568"/>
+  
+  <!-- Building 4 -->
+  <rect x="580" y="180" width="90" height="220" fill="url(#buildingGradient)"/>
+  <rect x="600" y="200" width="50" height="20" fill="#4a5568"/>
+  <rect x="600" y="240" width="50" height="20" fill="#4a5568"/>
+  <rect x="600" y="280" width="50" height="20" fill="#4a5568"/>
+  
+  <!-- Building 5 -->
+  <rect x="750" y="120" width="110" height="280" fill="url(#buildingGradient)"/>
+  <rect x="770" y="140" width="70" height="20" fill="#4a5568"/>
+  <rect x="770" y="180" width="70" height="20" fill="#4a5568"/>
+  <rect x="770" y="220" width="70" height="20" fill="#4a5568"/>
+  <rect x="770" y="260" width="70" height="20" fill="#4a5568"/>
+  
+  <!-- Building 6 -->
+  <rect x="920" y="200" width="85" height="200" fill="url(#buildingGradient)"/>
+  <rect x="940" y="220" width="45" height="20" fill="#4a5568"/>
+  <rect x="940" y="260" width="45" height="20" fill="#4a5568"/>
+  <rect x="940" y="300" width="45" height="20" fill="#4a5568"/>
+  
+  <!-- Building 7 -->
+  <rect x="1050" y="250" width="75" height="150" fill="url(#buildingGradient)"/>
+  <rect x="1070" y="270" width="35" height="20" fill="#4a5568"/>
+  <rect x="1070" y="310" width="35" height="20" fill="#4a5568"/>
+  
+  <!-- Sun -->
+  <circle cx="1000" cy="80" r="40" fill="#fbbf24" opacity="0.8"/>
+  
+  <!-- Overlay text area -->
+  <rect x="50" y="150" width="500" height="300" fill="rgba(0,0,0,0.3)" rx="10"/>
+</svg>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rooms Management - Apartment Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <div class="logo-text">
+                        <h3>Apartment Manager</h3>
+                        <span class="logo-subtitle">Property Management System</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Property Management</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <div class="nav-icon">🏠</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Overview</span>
+                                    <span class="nav-desc">Property dashboard and key metrics</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="rooms.html" class="nav-link">
+                                <div class="nav-icon">🏢</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Rooms</span>
+                                    <span class="nav-desc">Manage all rooms and categories</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="occupancy.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Occupancy</span>
+                                    <span class="nav-desc">Track room availability and status</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Room Operations</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="check-in.html" class="nav-link">
+                                <div class="nav-icon">📈</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check In</span>
+                                    <span class="nav-desc">Process guest check-ins and arrivals</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="check-out.html" class="nav-link">
+                                <div class="nav-icon">📉</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check Out</span>
+                                    <span class="nav-desc">Process guest check-outs and departures</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="room-changes.html" class="nav-link">
+                                <div class="nav-icon">🔄</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Room Changes</span>
+                                    <span class="nav-desc">Handle room transfers and changes</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <div class="nav-icon">⚠️</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Maintenance</span>
+                                    <span class="nav-desc">Schedule and track room maintenance</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Analytics & Control</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Reports</span>
+                                    <span class="nav-desc">Generate and view reports</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Rooms Management</h1>
+                        <p>Manage all rooms, categories, and room configurations</p>
+                    </div>
+                    <div class="header-indicators">
+                        <div class="indicator">
+                            <div class="indicator-dot live"></div>
+                            <span>System Live</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-icon">📅</div>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Room Statistics -->
+            <section class="statistics">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Total Rooms</h3>
+                            <div class="stat-icon">🏢</div>
+                        </div>
+                        <div class="stat-value">48</div>
+                        <div class="stat-trend positive">+2 new this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Available</h3>
+                            <div class="stat-icon">✅</div>
+                        </div>
+                        <div class="stat-value">32</div>
+                        <div class="stat-trend positive">67% availability</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Occupied</h3>
+                            <div class="stat-icon">👥</div>
+                        </div>
+                        <div class="stat-value">16</div>
+                        <div class="stat-trend">33% occupancy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Maintenance</h3>
+                            <div class="stat-icon warning">⚠️</div>
+                        </div>
+                        <div class="stat-value">3</div>
+                        <div class="stat-trend negative">Scheduled repairs</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Categories -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">🏷️</div>
+                            <h3>Room Categories</h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="category-list">
+                                <div class="category-item">
+                                    <span class="category-name">Standard Single</span>
+                                    <span class="category-count">12 rooms</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Standard Double</span>
+                                    <span class="category-count">18 rooms</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Deluxe Suite</span>
+                                    <span class="category-count">8 rooms</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Premium Suite</span>
+                                    <span class="category-count">6 rooms</span>
+                                </div>
+                                <div class="category-item">
+                                    <span class="category-name">Penthouse</span>
+                                    <span class="category-count">4 rooms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">🔧</div>
+                            <h3>Quick Actions</h3>
+                        </div>
+                        <div class="section-content">
+                            <button class="btn btn-primary">Add New Room</button>
+                            <button class="btn">Edit Categories</button>
+                            <button class="btn">Room Status</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room List -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card full-width">
+                        <div class="section-header">
+                            <div class="section-icon">📋</div>
+                            <h3>Room List</h3>
+                            <div class="section-actions">
+                                <button class="btn">Filter</button>
+                                <button class="btn">Export</button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="room-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Room Number</th>
+                                            <th>Category</th>
+                                            <th>Status</th>
+                                            <th>Floor</th>
+                                            <th>Rate</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>101</td>
+                                            <td>Standard Single</td>
+                                            <td><span class="status available">Available</span></td>
+                                            <td>1st Floor</td>
+                                            <td>$80/night</td>
+                                            <td>
+                                                <button class="btn btn-small">Edit</button>
+                                                <button class="btn btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>102</td>
+                                            <td>Standard Single</td>
+                                            <td><span class="status occupied">Occupied</span></td>
+                                            <td>1st Floor</td>
+                                            <td>$80/night</td>
+                                            <td>
+                                                <button class="btn btn-small">Edit</button>
+                                                <button class="btn btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>201</td>
+                                            <td>Standard Double</td>
+                                            <td><span class="status available">Available</span></td>
+                                            <td>2nd Floor</td>
+                                            <td>$120/night</td>
+                                            <td>
+                                                <button class="btn btn-small">Edit</button>
+                                                <button class="btn btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>301</td>
+                                            <td>Deluxe Suite</td>
+                                            <td><span class="status maintenance">Maintenance</span></td>
+                                            <td>3rd Floor</td>
+                                            <td>$200/night</td>
+                                            <td>
+                                                <button class="btn btn-small">Edit</button>
+                                                <button class="btn btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>401</td>
+                                            <td>Premium Suite</td>
+                                            <td><span class="status available">Available</span></td>
+                                            <td>4th Floor</td>
+                                            <td>$300/night</td>
+                                            <td>
+                                                <button class="btn btn-small">Edit</button>
+                                                <button class="btn btn-small">View</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>

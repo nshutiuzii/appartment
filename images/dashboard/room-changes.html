@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Changes - Apartment Management Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <div class="logo-text">Apartment Manager</div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Main Dashboard</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <div class="nav-icon">🏠</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Overview</span>
+                                    <span class="nav-desc">Property dashboard and key metrics</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="rooms.html" class="nav-link">
+                                <div class="nav-icon">🏢</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Rooms</span>
+                                    <span class="nav-desc">Manage all rooms and categories</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="occupancy.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Occupancy</span>
+                                    <span class="nav-desc">Track room availability and status</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Room Operations</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="check-in.html" class="nav-link">
+                                <div class="nav-icon">📈</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check In</span>
+                                    <span class="nav-desc">Process guest check-ins and arrivals</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="check-out.html" class="nav-link">
+                                <div class="nav-icon">📉</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check Out</span>
+                                    <span class="nav-desc">Process guest check-outs and departures</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="room-changes.html" class="nav-link">
+                                <div class="nav-icon">🔄</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Room Changes</span>
+                                    <span class="nav-desc">Handle room transfers and changes</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <div class="nav-icon">⚠️</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Maintenance</span>
+                                    <span class="nav-desc">Schedule and track room maintenance</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Analytics & Control</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Reports</span>
+                                    <span class="nav-desc">Generate and view reports</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="header-content">
+                    <h1>Room Changes</h1>
+                    <p>Manage room transfers, upgrades, and guest relocations</p>
+                </div>
+                <div class="header-indicators">
+                    <div class="indicator">
+                        <span class="indicator-label">System Status:</span>
+                        <span class="indicator-value live">Live</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">Current Date:</span>
+                        <span class="indicator-value" id="currentDate"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="statistics">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-content">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Pending Changes</div>
+                            <div class="stat-trend positive">+3 from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-value">28</div>
+                            <div class="stat-label">Completed Today</div>
+                            <div class="stat-trend positive">+5 from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-content">
+                            <div class="stat-value">2.3h</div>
+                            <div class="stat-label">Avg. Processing Time</div>
+                            <div class="stat-trend negative">+0.2h from yesterday</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">Guest Satisfaction</div>
+                            <div class="stat-trend positive">+0.1 from yesterday</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Sections -->
+            <div class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📝</div>
+                            <div class="section-title">New Room Change Request</div>
+                        </div>
+                        <div class="section-content">
+                            <form class="form-container">
+                                <div class="form-group">
+                                    <label for="guestName">Guest Name</label>
+                                    <input type="text" id="guestName" placeholder="Enter guest name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="currentRoom">Current Room</label>
+                                    <select id="currentRoom">
+                                        <option value="">Select current room</option>
+                                        <option value="101">101 - Standard</option>
+                                        <option value="102">102 - Standard</option>
+                                        <option value="201">201 - Deluxe</option>
+                                        <option value="202">202 - Deluxe</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newRoom">New Room</label>
+                                    <select id="newRoom">
+                                        <option value="">Select new room</option>
+                                        <option value="301">301 - Premium</option>
+                                        <option value="302">302 - Premium</option>
+                                        <option value="401">401 - Suite</option>
+                                        <option value="402">402 - Suite</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeReason">Reason for Change</label>
+                                    <select id="changeReason">
+                                        <option value="">Select reason</option>
+                                        <option value="upgrade">Room Upgrade</option>
+                                        <option value="maintenance">Maintenance Issue</option>
+                                        <option value="preference">Guest Preference</option>
+                                        <option value="availability">Availability Issue</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeDate">Preferred Change Date</label>
+                                    <input type="date" id="changeDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="notes">Additional Notes</label>
+                                    <textarea id="notes" rows="3" placeholder="Any special requirements or notes"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Request</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">⚡</div>
+                            <div class="section-title">Quick Actions</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="quick-actions">
+                                <button class="btn btn-secondary">Bulk Room Transfer</button>
+                                <button class="btn btn-secondary">Emergency Relocation</button>
+                                <button class="btn btn-secondary">Upgrade Request</button>
+                                <button class="btn btn-secondary">Room Swap</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">⏳</div>
+                            <div class="section-title">Pending Room Changes</div>
+                        </div>
+                        <div class="section-content">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Guest</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Reason</th>
+                                        <th>Requested Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>John Smith</td>
+                                        <td>Room 101</td>
+                                        <td>Room 301</td>
+                                        <td>Upgrade</td>
+                                        <td>2024-01-15</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Approve</button>
+                                            <button class="btn btn-sm btn-secondary">Reject</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sarah Johnson</td>
+                                        <td>Room 202</td>
+                                        <td>Room 401</td>
+                                        <td>Maintenance</td>
+                                        <td>2024-01-16</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Approve</button>
+                                            <button class="btn btn-sm btn-secondary">Reject</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mike Wilson</td>
+                                        <td>Room 102</td>
+                                        <td>Room 302</td>
+                                        <td>Preference</td>
+                                        <td>2024-01-17</td>
+                                        <td><span class="status pending">Pending</span></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-primary">Approve</button>
+                                            <button class="btn btn-sm btn-secondary">Reject</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📊</div>
+                            <div class="section-title">Recent Room Changes</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">✅</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Room Change Completed</div>
+                                        <div class="activity-desc">Emma Davis moved from Room 103 to Room 203</div>
+                                        <div class="activity-time">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">🔄</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Room Change Approved</div>
+                                        <div class="activity-desc">David Brown's upgrade request approved</div>
+                                        <div class="activity-time">4 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">❌</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Room Change Rejected</div>
+                                        <div class="activity-desc">Lisa Anderson's room swap request denied</div>
+                                        <div class="activity-time">6 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">✅</div>
+                                    <div class="activity-content">
+                                        <div class="activity-title">Emergency Relocation</div>
+                                        <div class="activity-desc">Tom Harris moved to Room 501 due to maintenance</div>
+                                        <div class="activity-time">1 day ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">📈</div>
+                            <div class="section-title">Change Request Trends</div>
+                        </div>
+                        <div class="section-content">
+                            <div class="chart-placeholder">
+                                <div class="chart-icon">📊</div>
+                                <div class="chart-text">Room Change Request Trends</div>
+                                <div class="chart-desc">Visual representation of room change requests over time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Set default date for change request
+        document.getElementById('changeDate').value = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

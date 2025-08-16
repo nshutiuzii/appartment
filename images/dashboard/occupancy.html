@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occupancy Tracking - Apartment Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🏢</div>
+                    <div class="logo-text">
+                        <h3>Apartment Manager</h3>
+                        <span class="logo-subtitle">Property Management System</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Property Management</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <div class="nav-icon">🏠</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Overview</span>
+                                    <span class="nav-desc">Property dashboard and key metrics</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="rooms.html" class="nav-link">
+                                <div class="nav-icon">🏢</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Rooms</span>
+                                    <span class="nav-desc">Manage all rooms and categories</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="occupancy.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Occupancy</span>
+                                    <span class="nav-desc">Track room availability and status</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Room Operations</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="check-in.html" class="nav-link">
+                                <div class="nav-icon">📈</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check In</span>
+                                    <span class="nav-desc">Process guest check-ins and arrivals</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="check-out.html" class="nav-link">
+                                <div class="nav-icon">📉</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Check Out</span>
+                                    <span class="nav-desc">Process guest check-outs and departures</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="room-changes.html" class="nav-link">
+                                <div class="nav-icon">🔄</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Room Changes</span>
+                                    <span class="nav-desc">Handle room transfers and changes</span>
+                                </div>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="maintenance.html" class="nav-link">
+                                <div class="nav-icon">⚠️</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Maintenance</span>
+                                    <span class="nav-desc">Schedule and track room maintenance</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-header">
+                        <div class="section-indicator"></div>
+                        <span>Analytics & Control</span>
+                        <div class="dropdown-arrow">▼</div>
+                    </div>
+                    <ul class="nav-items">
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link">
+                                <div class="nav-icon">📊</div>
+                                <div class="nav-content">
+                                    <span class="nav-title">Reports</span>
+                                    <span class="nav-desc">Generate and view reports</span>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="header-title">
+                        <h1>Occupancy Tracking</h1>
+                        <p>Monitor room availability, guest status, and occupancy trends</p>
+                    </div>
+                    <div class="header-indicators">
+                        <div class="indicator">
+                            <div class="indicator-dot live"></div>
+                            <span>System Live</span>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-icon">📅</div>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Occupancy Statistics -->
+            <section class="statistics">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Current Occupancy</h3>
+                            <div class="stat-icon">👥</div>
+                        </div>
+                        <div class="stat-value">67%</div>
+                        <div class="stat-trend positive">+5% from yesterday</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Available Rooms</h3>
+                            <div class="stat-icon">✅</div>
+                        </div>
+                        <div class="stat-value">16</div>
+                        <div class="stat-trend">Ready for check-in</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Check-ins Today</h3>
+                            <div class="stat-icon">📈</div>
+                        </div>
+                        <div class="stat-value">8</div>
+                        <div class="stat-trend positive">+2 from yesterday</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h3>Check-outs Today</h3>
+                            <div class="stat-icon">📉</div>
+                        </div>
+                        <div class="stat-value">5</div>
+                        <div class="stat-trend">-1 from yesterday</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Occupancy Chart -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card full-width">
+                        <div class="section-header">
+                            <div class="section-icon">📈</div>
+                            <h3>Occupancy Trend (Last 7 Days)</h3>
+                            <div class="section-actions">
+                                <button class="btn">Weekly</button>
+                                <button class="btn">Monthly</button>
+                            </div>
+                        </div>
+                        <div class="section-content">
+                            <div class="chart-placeholder">
+                                <div class="chart-container">
+                                    <div class="chart-bars">
+                                        <div class="chart-bar" style="height: 60%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Mon</span>
+                                            <span class="bar-value">60%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 65%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Tue</span>
+                                            <span class="bar-value">65%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 70%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Wed</span>
+                                            <span class="bar-value">70%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 75%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Thu</span>
+                                            <span class="bar-value">75%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 80%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Fri</span>
+                                            <span class="bar-value">80%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 85%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Sat</span>
+                                            <span class="bar-value">85%</span>
+                                        </div>
+                                        <div class="chart-bar" style="height: 67%; background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);">
+                                            <span class="bar-label">Sun</span>
+                                            <span class="bar-value">67%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Room Status & Guest Activity -->
+            <section class="bottom-sections">
+                <div class="section-row">
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">🏠</div>
+                            <h3>Current Room Status</h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="status-grid">
+                                <div class="status-item available">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Available (16)</span>
+                                </div>
+                                <div class="status-item occupied">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Occupied (32)</span>
+                                </div>
+                                <div class="status-item maintenance">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Maintenance (3)</span>
+                                </div>
+                                <div class="status-item reserved">
+                                    <span class="status-dot"></span>
+                                    <span class="status-text">Reserved (5)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-card">
+                        <div class="section-header">
+                            <div class="section-icon">👥</div>
+                            <h3>Recent Guest Activity</h3>
+                        </div>
+                        <div class="section-content">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon checkin">📥</div>
+                                    <div class="activity-details">
+                                        <span class="guest-name">John Smith</span>
+                                        <span class="activity-time">Checked in Room 201 - 2:30 PM</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon checkout">📤</div>
+                                    <div class="activity-details">
+                                        <span class="guest-name">Sarah Johnson</span>
+                                        <span class="activity-time">Checked out Room 105 - 11:00 AM</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon checkin">📥</div>
+                                    <div class="activity-details">
+                                        <span class="guest-name">Mike Davis</span>
+                                        <span class="activity-time">Checked in Room 302 - 1:15 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script>
+        // Set current date
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('en-US', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+    </script>
+</body>
+</html>

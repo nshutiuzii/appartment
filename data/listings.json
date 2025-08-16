@@ -1,0 +1,229 @@
+[
+  {
+    "id": "apt-001",
+    "title": "Modern 1BR Apartment",
+    "description": "Spacious 1-bedroom with city views, hardwood floors, and modern appliances. Perfect for professionals or students.",
+    "price": 1800,
+    "beds": 1,
+    "baths": 1,
+    "sqft": 750,
+    "available": true,
+    "location": "Downtown",
+    "images": [
+      "apt-001-1.jpg",
+      "apt-001-2.jpg",
+      "apt-001-3.jpg"
+    ],
+    "amenities": [
+      "In-unit laundry",
+      "Balcony",
+      "Parking",
+      "Hardwood floors",
+      "Modern appliances"
+    ],
+    "badge": "New",
+    "floorPlan": "1BR-A",
+    "moveInDate": "2024-02-01",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "Water included"
+  },
+  {
+    "id": "apt-002",
+    "title": "Luxury 2BR Corner Unit",
+    "description": "Premium 2-bedroom corner unit with floor-to-ceiling windows, gourmet kitchen, and walk-in closet.",
+    "price": 2800,
+    "beds": 2,
+    "baths": 2,
+    "sqft": 1100,
+    "available": true,
+    "location": "Midtown",
+    "images": [
+      "apt-002-1.jpg",
+      "apt-002-2.jpg",
+      "apt-002-3.jpg"
+    ],
+    "amenities": [
+      "Doorman",
+      "Gym",
+      "Pool",
+      "Floor-to-ceiling windows",
+      "Gourmet kitchen",
+      "Walk-in closet"
+    ],
+    "badge": "Premium",
+    "floorPlan": "2BR-B",
+    "moveInDate": "2024-01-15",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "Water and trash included"
+  },
+  {
+    "id": "apt-003",
+    "title": "Cozy Studio Apartment",
+    "description": "Efficiently designed studio with built-in storage, modern fixtures, and great natural light.",
+    "price": 1400,
+    "beds": 0,
+    "baths": 1,
+    "sqft": 500,
+    "available": true,
+    "location": "Uptown",
+    "images": [
+      "apt-003-1.jpg",
+      "apt-003-2.jpg"
+    ],
+    "amenities": [
+      "Built-in storage",
+      "Modern fixtures",
+      "Natural light",
+      "Efficient design"
+    ],
+    "badge": "Available",
+    "floorPlan": "Studio-A",
+    "moveInDate": "2024-02-15",
+    "leaseTerm": "6-12 months",
+    "petFriendly": false,
+    "utilities": "Water included"
+  },
+  {
+    "id": "apt-004",
+    "title": "Spacious 3BR Family Unit",
+    "description": "Large 3-bedroom apartment perfect for families, featuring open floor plan and private balcony.",
+    "price": 3500,
+    "beds": 3,
+    "baths": 2,
+    "sqft": 1400,
+    "available": true,
+    "location": "Downtown",
+    "images": [
+      "apt-004-1.jpg",
+      "apt-004-2.jpg",
+      "apt-004-3.jpg"
+    ],
+    "amenities": [
+      "Open floor plan",
+      "Private balcony",
+      "Family-friendly",
+      "Large kitchen",
+      "Storage space"
+    ],
+    "badge": "Family",
+    "floorPlan": "3BR-A",
+    "moveInDate": "2024-03-01",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "Water and trash included"
+  },
+  {
+    "id": "apt-005",
+    "title": "Penthouse 1BR with Terrace",
+    "description": "Exclusive penthouse with private terrace, panoramic city views, and luxury finishes throughout.",
+    "price": 4200,
+    "beds": 1,
+    "baths": 1,
+    "sqft": 900,
+    "available": true,
+    "location": "Downtown",
+    "images": [
+      "apt-005-1.jpg",
+      "apt-005-2.jpg",
+      "apt-005-3.jpg"
+    ],
+    "amenities": [
+      "Private terrace",
+      "Panoramic views",
+      "Luxury finishes",
+      "Penthouse access",
+      "Concierge service"
+    ],
+    "badge": "Luxury",
+    "floorPlan": "1BR-Penthouse",
+    "moveInDate": "2024-01-01",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "All utilities included"
+  },
+  {
+    "id": "apt-006",
+    "title": "Modern 2BR Loft",
+    "description": "Contemporary loft-style apartment with high ceilings, exposed brick, and industrial design elements.",
+    "price": 2400,
+    "beds": 2,
+    "baths": 1,
+    "sqft": 950,
+    "available": true,
+    "location": "Midtown",
+    "images": [
+      "apt-006-1.jpg",
+      "apt-006-2.jpg"
+    ],
+    "amenities": [
+      "High ceilings",
+      "Exposed brick",
+      "Industrial design",
+      "Loft style",
+      "Modern appliances"
+    ],
+    "badge": "Loft",
+    "floorPlan": "2BR-Loft",
+    "moveInDate": "2024-02-01",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "Water included"
+  },
+  {
+    "id": "apt-007",
+    "title": "Garden Level 1BR",
+    "description": "Peaceful garden-level apartment with private entrance, outdoor space, and easy access to amenities.",
+    "price": 1600,
+    "beds": 1,
+    "baths": 1,
+    "sqft": 700,
+    "available": true,
+    "location": "Uptown",
+    "images": [
+      "apt-007-1.jpg",
+      "apt-007-2.jpg"
+    ],
+    "amenities": [
+      "Private entrance",
+      "Outdoor space",
+      "Garden level",
+      "Peaceful location",
+      "Easy access"
+    ],
+    "badge": "Garden",
+    "floorPlan": "1BR-Garden",
+    "moveInDate": "2024-01-20",
+    "leaseTerm": "12 months",
+    "petFriendly": true,
+    "utilities": "Water included"
+  },
+  {
+    "id": "apt-008",
+    "title": "Efficiency Studio",
+    "description": "Compact and affordable studio perfect for students or young professionals, fully furnished option available.",
+    "price": 1200,
+    "beds": 0,
+    "baths": 1,
+    "sqft": 400,
+    "available": true,
+    "location": "Downtown",
+    "images": [
+      "apt-008-1.jpg"
+    ],
+    "amenities": [
+      "Fully furnished option",
+      "Compact design",
+      "Affordable",
+      "Student-friendly",
+      "Central location"
+    ],
+    "badge": "Student",
+    "floorPlan": "Studio-Efficiency",
+    "moveInDate": "2024-02-01",
+    "leaseTerm": "6-12 months",
+    "petFriendly": false,
+    "utilities": "Water included"
+  }
+]

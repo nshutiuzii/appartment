@@ -1,0 +1,27 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="dogGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#d97706;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Dog head -->
+  <ellipse cx="32" cy="32" rx="20" ry="16" fill="url(#dogGradient)"/>
+  
+  <!-- Ears -->
+  <ellipse cx="20" cy="20" rx="6" ry="8" fill="url(#dogGradient)"/>
+  <ellipse cx="44" cy="20" rx="6" ry="8" fill="url(#dogGradient)"/>
+  
+  <!-- Eyes -->
+  <circle cx="28" cy="28" r="3" fill="white"/>
+  <circle cx="36" cy="28" r="3" fill="white"/>
+  <circle cx="28" cy="28" r="1.5" fill="#d97706"/>
+  <circle cx="36" cy="28" r="1.5" fill="#d97706"/>
+  
+  <!-- Nose -->
+  <ellipse cx="32" cy="34" rx="2" ry="1" fill="#d97706"/>
+  
+  <!-- Mouth -->
+  <path d="M28 38 Q32 40 36 38" stroke="#d97706" stroke-width="1.5" fill="none"/>
+</svg>
